@@ -11,7 +11,9 @@
 ## MODYLAS-MINI
 | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |--------------------|----------------|------------|-----------|---------------------------|
-| ○                  | ×(test)        |            |           |                           |
+| ○                  | ○(test)        |            |           |                           |
+
+mpirun -x XMP_ONSIDED_HEAP_SIZE=256M -np 8 ../src/modylas_mini ./wat111
 
 ## NTChem-MINI
 | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
@@ -21,4 +23,6 @@
 ## FFB-MINI
 | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |--------------------|----------------|------------|-----------|---------------------------|
-|                    |                |            |           |                           |
+| ○                  | ○(test)        |            |           |                           |
+
+mpirun -x XMP_ONSIDED_HEAP_SIZE=8192M -np 8 ../bin/ffb_mini 2 2 2 46
