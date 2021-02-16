@@ -1,0 +1,1 @@
+[[FIBER MINIAPP SUITEのAPI対応状況]]
