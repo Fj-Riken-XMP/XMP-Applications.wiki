@@ -6,7 +6,9 @@
 ## NICAM-DC-MINI
 | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |--------------------|----------------|------------|-----------|---------------------------|
-| ○                  | ×(jablonowski) |            |           |                           |
+| ○                  | ○(jablonowski) |            |           |                           |
+
+富岳でCoarray版の実行に成功。x86_64/gcc/openmpiでは以下のエラー。
 
 ```
  ##### start  setup     #####
