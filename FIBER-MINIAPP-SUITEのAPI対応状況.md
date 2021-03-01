@@ -33,7 +33,7 @@ x86_64/gcc/openmpiでの実行時、ulimit -s unlimitedが必要。
 ## NTChem-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
-|富岳   | ×                  |                |            |           |                           |
+|富岳   | ○                  | ○(c6h6)        |            |           |                           |
 |x86_64|                    |                |            |           |                           |
 
 富岳では、```BLAS=, LAPACK=, ATLAS=-SSL2BLAMP```でconfigureし、makeで以下のエラーが発生。
