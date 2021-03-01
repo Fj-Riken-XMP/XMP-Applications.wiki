@@ -40,7 +40,7 @@ x86_64/gcc/openmpiでの実行時、ulimit -s unlimitedが必要。
 ```
 "mpif-sizeof.h", line 226: 'real16' is not found in module 'iso_fortran_env'
 ```
-このエラーは、`xcodeml-tools/F-FrontEnd/src/fincludes/iso_fortran_env.f90`を理研より提供されたファイルに置き換え、
+このエラーは、`xcodeml-tools/F-FrontEnd/src/fincludes/iso_fortran_env.f90`を[理研より提供されたファイル](理研提供のiso_fortran_env.f90)に置き換え、
 omni-compilerを再インストールすることで解消する。
 
 ## FFB-MINI
