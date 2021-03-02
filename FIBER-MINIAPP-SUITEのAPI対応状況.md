@@ -8,12 +8,18 @@ find . -name ¥*.s -exec rm {} ¥;
 ## CCS-QCD
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
+|富岳   | ○                  | ○(CLASS1)      |            |           |                           |
 |x86_64| ○                  | ○(CLASS1)      |            |           |                           |
 
 x86_64/gcc/openmpiでの実行時、ulimit -s unlimitedが必要。
 
 x86_64で、ビルド・実行できたのは{gcc@4.8.5, openmpi@2.1.1}の組み合わせ。{gcc@9.2.0, openmpi@3.1.6}の組み合わせでは
 `Sum[Log[Det[F[n]]],n]`の値にNaNが現れて、計算が異常終了する。
+
+富岳では2020fujitsuブランチをチェックアウト後、srcディレクトリで`make MAKE_INC=make.xmp_Fugaku.inc CLASS=1`でビルド。
+
+尚、富岳での実行ではma_profルーチン内でSegumentation Faultが発生したため、`src/ma_prof/src/maprof_yaml.c`内で
+strdup()を実行している部分にNULLチェックの修正を加えた。
 
 ## NICAM-DC-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
