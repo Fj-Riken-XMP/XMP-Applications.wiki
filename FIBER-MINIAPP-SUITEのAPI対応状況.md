@@ -77,6 +77,26 @@ testsの実行は、tests/c6h6ディレクトリで`GCC_PC.sh`を実行。
 ## FFB-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
+|富岳   | ○                  | ○(test)        |            |           |                           |
 |x86_64| ○                  | ○(test)        |            |           |                           |
 
-`mpirun -x XMP_ONESIDED_HEAP_SIZE=8192M -np 8 ../bin/ffb_mini 2 2 2 46`
+実行時に、`export XMP_ONESIDED_HEAP_SIZE=8192M`の設定が必要。コマンドラインからMPI実行する場合は、以下のように実行。
+```
+mpirun -x XMP_ONESIDED_HEAP_SIZE=8192M -np 8 ../bin/ffb_mini 2 2 2 46
+```
+
+富岳の場合、ビルドは2020fujitsuブランチをチェックアウトしてから、srcディレクトリで
+```
+cp make_setting.xmp_fugaku make_setting
+make
+```
+尚、富岳での実行ではma_profルーチン内でSegumentation Faultが発生したため、`src/ma_prof/src/maprof_yaml.c`内で
+strdup()を実行している部分にNULLチェックの修正を加えた。
+
+富岳での実行は、testsディレクトリで以下を実行。
+```
+pjsub --interact --sparam "wait-time=600" ./go_fugaku.sh
+```
+
+
+
