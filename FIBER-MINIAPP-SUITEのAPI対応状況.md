@@ -28,7 +28,7 @@ x86_64/gcc/openmpiでの実行時、ulimit -s unlimitedが必要。
 |------|--------------------|----------------|------------|-----------|---------------------------|
 |x86_64| ○                  | ○(test)        |            |           |                           |
 
-`mpirun -x XMP_ONSIDED_HEAP_SIZE=256M -np 8 ../src/modylas_mini ./wat111`
+`mpirun -x XMP_ONESIDED_HEAP_SIZE=256M -np 8 ../src/modylas_mini ./wat111`
 
 ## NTChem-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
@@ -48,4 +48,4 @@ omni-compilerを再インストールすることで解消する。
 |------|--------------------|----------------|------------|-----------|---------------------------|
 |x86_64| ○                  | ○(test)        |            |           |                           |
 
-`mpirun -x XMP_ONSIDED_HEAP_SIZE=8192M -np 8 ../bin/ffb_mini 2 2 2 46`
+`mpirun -x XMP_ONESIDED_HEAP_SIZE=8192M -np 8 ../bin/ffb_mini 2 2 2 46`
