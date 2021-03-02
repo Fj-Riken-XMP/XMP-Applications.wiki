@@ -1,3 +1,10 @@
+## 全アプリ共通の注意
+ビルドをやり直す際に`make clean`を行うが、これだけでは'＊.s'ファイルが残ってしまい、これが問題になる場合がある。
+そのため、再ビルドの際には以下のコマンドも実行しておく。
+```
+find . -name ¥*.s -exec rm {} ¥;
+```
+
 ## CCS-QCD
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
@@ -45,6 +52,27 @@ x86_64で、ビルド・実行できたのは{gcc@4.8.5, openmpi@2.1.1}の組み
 ```
 このエラーは、`xcodeml-tools/F-FrontEnd/src/fincludes/iso_fortran_env.f90`を[理研より提供されたファイル](理研提供のiso_fortran_env.f90)に置き換え、
 omni-compilerを再インストールすることで解消する。
+
+富岳でのビルドは、2020fujitsuブランチをcheckoutし、`platforms/config_mine.xmp_Fugaku`を`config_mine`にコピーして実行、
+その後make。実行はtests/c6h6に移動して、`pjsub Fugaku.sh`を実行。
+
+x86_64でのビルドは、まずOpenBLASのインストールから。spackを使うなら`spack install openblas%gcc@4.8.5`。インストールできたら`spack load openblas%gcc@4.8.5`を実行しておく。
+続いて、
+```
+cp platforms/config_mine.xmp_gfortran_spack config_mine
+./config_mine
+```
+を実行した後、`vi ./config/makeconfig`して、以下の行を追加する。
+```
+MPIHOME=OpenMPIのインストールディレクトリ
+```
+OpenMPI-2.1.1をspackで入れている場合は、以下の行になる。
+```
+MPIHOME=`spack location -i openmpi@2.1.1`
+```
+この後、srcディレクトリでmakeを実行する。
+
+testsの実行は、tests/c6h6ディレクトリで`GCC_PC.sh`を実行。
 
 ## FFB-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
