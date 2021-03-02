@@ -42,7 +42,7 @@ strdup()を実行している部分にNULLチェックの修正を加えた。
 ## MODYLAS-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
-|富岳   | ○                  | -(test)        |            |           |                           |
+|富岳   | ○                  | ○(test)        |            |           |                           |
 |x86_64| ○                  | ○(test)        |            |           |                           |
 
 `mpirun -x XMP_ONESIDED_HEAP_SIZE=256M -np 8 ../src/modylas_mini ./wat111`
