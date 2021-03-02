@@ -36,9 +36,12 @@ x86_64で、ビルド・実行できたのは{gcc@4.8.5, openmpi@2.1.1}の組み
 ## MODYLAS-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
+|富岳   | ○                  | -(test)        |            |           |                           |
 |x86_64| ○                  | ○(test)        |            |           |                           |
 
 `mpirun -x XMP_ONESIDED_HEAP_SIZE=256M -np 8 ../src/modylas_mini ./wat111`
+
+富岳では、testで`pjsub go_fugaku.sh`を実行。
 
 ## NTChem-MINI
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
