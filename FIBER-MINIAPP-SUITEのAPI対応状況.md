@@ -27,8 +27,23 @@ strdup()を実行している部分にNULLチェックの修正を加えた。
 |富岳   | ○                  | ○(jablonowski) |            |           |                           |
 |x86_64| ○                  | ×(jablonowski) |            |           |                           |
 
-富岳でCoarray版の実行に成功。x86_64/gcc/openmpiでは以下のエラー。
+富岳でCoarray版の実行に成功。
+富岳では2020fujitsuブランチをチェックアウト後、srcディレクトリで
+```
+export NICAM_SYS=Fugaku-xmp
+make
+```
+実行は、test/case/jablonowskディレクトリで
+```
+make
+make jobshell
+```
+を実行すると`gl05rl00z80pe10`みたいな作業ディレクトリが作られるので、そこに移動して、
+```
+pjsub run.sh
+```
 
+x86_64/gcc/openmpiではビルドはできたが、実行時に以下のエラーが発生する。
 ```
  ##### start  setup     #####
  *** An error occurred in MPI_Put
@@ -74,7 +89,7 @@ omni-compilerを再インストールすることで解消する。
 その後make。実行はtests/c6h6に移動して、`pjsub Fugaku.sh`を実行。
 
 x86_64でのビルドは、まずOpenBLASのインストールから。spackを使うなら`spack install openblas%gcc@4.8.5`。インストールできたら`spack load openblas%gcc@4.8.5`を実行しておく。
-続いて、
+続いて、NTCHEM-MINIディレクトリで
 ```
 cp platforms/config_mine.xmp_gfortran_spack config_mine
 ./config_mine
