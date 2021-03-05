@@ -9,9 +9,13 @@ find . -name ¥*.s -exec rm {} ¥;
 |      | Coarray版のコンパイル | Coarray版の実行 | API版の実装 | API版の実行 | Coarray版とAPI版の結果の一致 |
 |------|--------------------|----------------|------------|-----------|---------------------------|
 |富岳   | ○                  | ○(CLASS1)      |            |           |                           |
-|x86_64| ○                  | ○(CLASS1)      |            |           |                           |
+|x86_64| ○                  | ○(CLASS1)      | ○          | ○         |                           |
 
 x86_64/gcc/openmpiでの実行時、ulimit -s unlimitedが必要。
+```
+ulimit -s unlimited
+./ccs_qcd_solver_bench_class1 1 0.124d0 1.0d0 1.d-13
+```
 
 x86_64で、ビルド・実行できたのは{gcc@4.8.5, openmpi@2.1.1}の組み合わせ。{gcc@9.2.0, openmpi@3.1.6}の組み合わせでは
 `Sum[Log[Det[F[n]]],n]`の値にNaNが現れて、計算が異常終了する。
